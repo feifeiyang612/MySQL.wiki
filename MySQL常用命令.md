@@ -14,7 +14,7 @@ MySQL中的binlog日志记录了数据库中数据的变动，便于对数据的
 `purge master logs before '2016-09-01 17:20:00';`  //删除指定日期以前的日志索引中binlog日志文件\
 或\
 `purge master logs to 'mysql-bin.000022'; ` //删除指定日志文件的日志索引中binlog日志文件\
-#### 【方法二】通过设置binlog过期的时间，使系统自动删除binlog文件\
+#### 【方法二】通过设置binlog过期的时间，使系统自动删除binlog文件
 `show variables like 'expire_logs_days'; `\
 +------------------+-------+ \
 | Variable_name  | Value | \
