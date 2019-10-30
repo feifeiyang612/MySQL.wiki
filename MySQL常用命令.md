@@ -3,7 +3,7 @@ show variables like "%log%";
 
 ***
 ### mysql 正确清理binlog日志
-MySQL中的binlog日志记录了数据库中数据的变动，便于对数据的基于时间点和基于位置的恢复，但是binlog也会日渐增大，占用很大的磁盘空间，因此，要对binlog使用正确安全的方法清理掉一部分没用的日志。\
+MySQL中的binlog日志记录了数据库中数据的变动，便于对数据的基于时间点和基于位置的恢复，但是binlog也会日渐增大，占用很大的磁盘空间，因此，要对binlog使用正确安全的方法清理掉一部分没用的日志。
 #### 【方法一】手动清理binlog
 清理前的准备\
 1、查看主库和从库正在使用的binlog是哪个文件\
@@ -13,7 +13,7 @@ MySQL中的binlog日志记录了数据库中数据的变动，便于对数据的
 开始动手删除binlog：\
 `purge master logs before '2016-09-01 17:20:00';`  //删除指定日期以前的日志索引中binlog日志文件\
 或\
-`purge master logs to 'mysql-bin.000022'; ` //删除指定日志文件的日志索引中binlog日志文件\
+`purge master logs to 'mysql-bin.000022'; ` //删除指定日志文件的日志索引中binlog日志文件
 #### 【方法二】通过设置binlog过期的时间，使系统自动删除binlog文件
 `show variables like 'expire_logs_days'; `\
 +------------------+-------+ \
