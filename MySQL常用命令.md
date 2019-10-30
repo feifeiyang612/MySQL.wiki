@@ -21,7 +21,7 @@ MySQL中的binlog日志记录了数据库中数据的变动，便于对数据的
 +------------------+-------+ \
 | expire_logs_days |   0  | \
 +------------------+-------+ \
-` set global expire_logs_days = 30; `   #设置binlog多少天过期
+` set global expire_logs_days = 30; `   #设置binlog多少天过期\
 ` set global max_binlog_size=1073741824;`  #设置binlog文件最大多少，单位M
 ##### 注意：过期时间设置的要适当，对于主从复制，要看从库的延迟决定过期时间，避免主库binlog还未传到从库便因过期而删除，导致主从不一致！！！
 
